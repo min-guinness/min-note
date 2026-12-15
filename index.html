@@ -523,7 +523,7 @@ body.photo-viewer-open{overflow:hidden!important}
 .transport-legend{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 10px;margin:9px 2px 0;color:#777;font-size:10px;line-height:1.35}
 .transport-legend span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .transport-legend .transport-dot{width:7px!important;height:7px!important;flex:0 0 7px!important}
-</style>
+.transport-color-options button:not(.transport-none){flex-direction:column!important;gap:4px!important;height:52px!important}.transport-color-options button:not(.transport-none) span{font-size:9px!important;line-height:1!important;font-weight:650!important;color:#555!important;white-space:nowrap!important}.transport-color-options button.on:not(.transport-none) span{color:#151515!important}.transport-color-options .transport-none{height:52px!important}@media(max-width:420px){.transport-color-options{gap:5px!important}.transport-color-options button:not(.transport-none) span{font-size:8px!important}}</style>
 <meta name="theme-color" content="#090a0c">
 </head>
 <body><div class="app">
@@ -591,17 +591,17 @@ body.photo-viewer-open{overflow:hidden!important}
 
 <div class="modal" id="trainModal"><div class="sheet"><div class="sheet-head"><div><h3>교통</h3><div class="train-modal-date" id="trainFormDate"></div></div><button class="close" id="trainClose" type="button">×</button></div>
 <div class="transport-dir-title">서울행</div><div class="transport-color-options" id="transportSeoulColor">
-<button type="button" data-color="red" aria-label="기차 예약불가"><i class="transport-dot red"></i></button>
-<button type="button" data-color="yellow" aria-label="기차 예약대기"><i class="transport-dot yellow"></i></button>
-<button type="button" data-color="green" aria-label="기차 예약완료"><i class="transport-dot green"></i></button>
-<button type="button" data-color="blue" aria-label="버스 예약"><i class="transport-dot blue"></i></button>
+<button type="button" data-color="red" aria-label="기차불가"><i class="transport-dot red"></i><span>기차불가</span></button>
+<button type="button" data-color="yellow" aria-label="기차대기"><i class="transport-dot yellow"></i><span>기차대기</span></button>
+<button type="button" data-color="green" aria-label="기차예약"><i class="transport-dot green"></i><span>기차예약</span></button>
+<button type="button" data-color="blue" aria-label="버스예약"><i class="transport-dot blue"></i><span>버스예약</span></button>
 <button type="button" data-color="" class="transport-none">없음</button>
 </div>
 <div class="transport-dir-title transport-dir-second">전주행</div><div class="transport-color-options" id="transportJeonjuColor">
-<button type="button" data-color="red" aria-label="기차 예약불가"><i class="transport-dot red"></i></button>
-<button type="button" data-color="yellow" aria-label="기차 예약대기"><i class="transport-dot yellow"></i></button>
-<button type="button" data-color="green" aria-label="기차 예약완료"><i class="transport-dot green"></i></button>
-<button type="button" data-color="blue" aria-label="버스 예약"><i class="transport-dot blue"></i></button>
+<button type="button" data-color="red" aria-label="기차불가"><i class="transport-dot red"></i><span>기차불가</span></button>
+<button type="button" data-color="yellow" aria-label="기차대기"><i class="transport-dot yellow"></i><span>기차대기</span></button>
+<button type="button" data-color="green" aria-label="기차예약"><i class="transport-dot green"></i><span>기차예약</span></button>
+<button type="button" data-color="blue" aria-label="버스예약"><i class="transport-dot blue"></i><span>버스예약</span></button>
 <button type="button" data-color="" class="transport-none">없음</button>
 </div>
 <label class="train-holiday-check"><input id="trainHoliday" type="checkbox"><span>휴일</span></label>
@@ -1171,7 +1171,7 @@ $('#weightReset').onclick=async()=>{if(!confirm('체중과 운동 기록을 모�
 $('#weightClose').onclick=$('#weightCancel').onclick=()=>{if(minNavStack.at(-1)?.kind==='modal')minNavBack();else $('#weightModal').classList.remove('on')};
 window.addEventListener('resize',()=>{if($('#weightView')?.classList.contains('on'))renderWeight()});
 
-async function exportAllData(){try{const memos=await storeAll('memo'),cars=await storeAll('carlog'),books=await storeAll('book'),trips=await storeAll('travel'),golf=await storeAll('golf'),diaries=await storeAll('diary'),weight=await storeAll('weight'),train=await storeAll('train');const carlog=[],book=[],travel=[],diary=[];for(const r of cars)carlog.push({...r,photo:r.photo?await blobToDataURL(r.photo):null});for(const r of books)book.push({...r,photo:r.photo?await blobToDataURL(r.photo):null});for(const r of trips)travel.push({...r,photo:r.photo?await blobToDataURL(r.photo):null});for(const r of diaries)diary.push({...r,photo:r.photo?await blobToDataURL(r.photo):null});const payload={app:'Min',version:'10.3',savedAt:new Date().toISOString(),memo:memos,carlog,book,travel,golf,diary,weight,train};const blob=new Blob([JSON.stringify(payload)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`Min_${stamp()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('전체 데이터를 저장했습니다.')}catch(e){console.error(e);toast('저장 파일을 만들지 못했습니다.')}}
+async function exportAllData(){try{const memos=await storeAll('memo'),cars=await storeAll('carlog'),books=await storeAll('book'),trips=await storeAll('travel'),golf=await storeAll('golf'),diaries=await storeAll('diary'),weight=await storeAll('weight'),train=await storeAll('train');const carlog=[],book=[],travel=[],diary=[];for(const r of cars)carlog.push({...r,photo:r.photo?await blobToDataURL(r.photo):null});for(const r of books)book.push({...r,photo:r.photo?await blobToDataURL(r.photo):null});for(const r of trips)travel.push({...r,photo:r.photo?await blobToDataURL(r.photo):null});for(const r of diaries)diary.push({...r,photo:r.photo?await blobToDataURL(r.photo):null});const payload={app:'Min',version:'10.4',savedAt:new Date().toISOString(),memo:memos,carlog,book,travel,golf,diary,weight,train};const blob=new Blob([JSON.stringify(payload)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`Min_${stamp()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('전체 데이터를 저장했습니다.')}catch(e){console.error(e);toast('저장 파일을 만들지 못했습니다.')}}
 async function restoreAllData(file){try{const text=await file.text(),data=JSON.parse(text);if(data.app!=='Min'||!Array.isArray(data.memo)||!Array.isArray(data.carlog))throw new Error('invalid');const books=Array.isArray(data.book)?data.book:[],trips=Array.isArray(data.travel)?data.travel:[],golf=Array.isArray(data.golf)?data.golf:[],diaries=Array.isArray(data.diary)?data.diary:[],weights=Array.isArray(data.weight)?data.weight:[],trains=Array.isArray(data.train)?data.train:[];if((await storeAll('memo')).length||(await storeAll('carlog')).length||(await storeAll('book')).length||(await storeAll('travel')).length||(await storeAll('golf')).length||(await storeAll('diary')).length||(await storeAll('weight')).length||(await storeAll('train')).length){if(!confirm('현재 데이터가 모두 지워지고 선택한 저장 파일로 복원됩니다. 계속하시겠습니까?'))return}for(const n of ['memo','carlog','book','travel','golf','diary','weight','train'])await clearStore(n);for(const r of data.memo){const x={...r};delete x.id;await storeAdd('memo',x)}for(const r of data.carlog){const x={...r,photo:dataURLToBlob(r.photo)};delete x.id;await storeAdd('carlog',x)}for(const r of books){const x={...r,photo:dataURLToBlob(r.photo)};delete x.id;await storeAdd('book',x)}for(const r of trips){const x={...r,photo:dataURLToBlob(r.photo)};delete x.id;await storeAdd('travel',x)}for(const r of golf){const x={...r};delete x.id;await storeAdd('golf',x)}for(const r of diaries){const x={...r,photo:dataURLToBlob(r.photo)};delete x.id;await storeAdd('diary',x)}for(const r of weights){const x={...r};delete x.id;await storeAdd('weight',x)}for(const r of trains){const x={...r};delete x.id;await storeAdd('train',x)}await Promise.all([renderMemo(),renderCar(),renderBook(),renderTravelMap(),renderGolfHistory(),renderDiaryCalendar(),renderWeight(),renderTrain()]);toast('전체 데이터를 복원했습니다.')}catch(e){console.error(e);toast('올바른 Min 저장 파일이 아닙니다.')}finally{$('#restoreFile').value=''}}
 $('#exportAll').onclick=exportAllData;$('#importAll').onclick=()=>$('#restoreFile').click();$('#restoreFile').onchange=e=>{const f=e.target.files[0];if(f)restoreAllData(f)};
 function openPhotoViewer(src){if(!src)return;const v=$('#photoViewer'),im=$('#photoViewerImage');im.src=src;v.classList.add('open');v.setAttribute('aria-hidden','false');document.body.classList.add('photo-viewer-open');v.scrollTop=0}
@@ -1182,7 +1182,7 @@ document.addEventListener('click',e=>{const im=e.target.closest&&e.target.closes
 (async()=>{try{await openDB();await Promise.all([renderMemo(),renderCar(),renderBook(),renderTravelMap(),renderDiaryCalendar()]);await initTravelMap();showView('homeView')}catch(e){alert('이 브라우저에서는 저장소를 사용할 수 없습니다.')}})();
 </script>
 <script id="app-version-config">
-const APP_VERSION = '10.3';
+const APP_VERSION = '10.4';
 document.addEventListener('DOMContentLoaded',()=>{
   const el=document.getElementById('appVersion');
   if(el) el.textContent='v.'+APP_VERSION;
